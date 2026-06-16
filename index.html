@@ -1,0 +1,1202 @@
+git --version<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Assessment – Aura Institute & Technology</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --navy-light: #1a3460;
+    --gold: #c9a84c;
+    --gold-light: #e8c96b;
+    --gold-pale: #f5e6b8;
+    --white: #ffffff;
+    --off-white: #f0f4ff;
+    --text-muted: #8899bb;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(201,168,76,0.25);
+    --shadow: 0 20px 60px rgba(0,0,0,0.4);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family:'Inter',sans-serif;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #0d1f3c 100%);
+    min-height:100vh;
+    color:var(--white);
+    overflow-x:hidden;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+
+  /* ── Animated BG ── */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background: radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(26,52,96,0.5) 0%, transparent 50%);
+    pointer-events:none; z-index:0;
+  }
+
+  .wrap { position:relative; z-index:1; }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(90deg, var(--navy-mid) 0%, var(--navy-light) 100%);
+    border-bottom: 2px solid var(--gold);
+    padding: 14px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    position:sticky; top:0; z-index:100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .header-logo { display:flex; align-items:center; gap:14px; }
+  .logo-circle {
+    width:48px; height:48px; border-radius:50%;
+    background: linear-gradient(135deg, #8b2020, #c0392b);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif;
+    font-weight:800; font-size:20px; color:var(--white);
+    border: 2px solid var(--gold); flex-shrink:0;
+  }
+  .header-info h1 { font-size:17px; font-weight:700; color:var(--gold-light); letter-spacing:.5px; }
+  .header-info p  { font-size:11px; color:var(--text-muted); font-weight:400; }
+  .header-right { display:flex; align-items:center; gap:16px; }
+
+  /* Timer */
+  #timer-display {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+    padding: 8px 20px; border-radius:30px;
+    font-size:18px; font-weight:800; letter-spacing:2px;
+    box-shadow: 0 4px 15px rgba(201,168,76,0.4);
+    transition: background .3s;
+    display:none;
+  }
+  #timer-display.danger { background: linear-gradient(135deg, #ef4444, #ff6b6b); color:#fff; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
+
+  /* ── PAGES ── */
+  .page { display:none; min-height:calc(100vh - 70px); }
+  .page.active { display:block; }
+
+  /* ── CARD ── */
+  .card {
+    background: linear-gradient(145deg, rgba(17,34,64,0.9), rgba(10,22,40,0.95));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 36px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+  }
+
+  /* ── REGISTRATION ── */
+  #page-register {
+    display:flex; align-items:center; justify-content:center;
+    padding: 40px 16px;
+  }
+  #page-register.active { display:flex; }
+  .reg-card { width:100%; max-width:520px; }
+  .reg-header { text-align:center; margin-bottom:36px; }
+  .reg-logo-big {
+    width:100px; height:100px; border-radius:50%;
+    background: linear-gradient(135deg, #7a1a1a, #c0392b);
+    margin: 0 auto 20px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif;
+    font-size:38px; font-weight:800; color:#fff;
+    border:3px solid var(--gold);
+    box-shadow: 0 0 30px rgba(192,57,43,0.4);
+  }
+  .reg-header h2 { font-family:'Playfair Display',serif; font-size:26px; color:var(--gold-light); margin-bottom:6px; }
+  .reg-header p  { color:var(--text-muted); font-size:13px; }
+
+  .form-group { margin-bottom:22px; }
+  .form-group label { display:block; font-size:13px; font-weight:600; color:var(--gold); margin-bottom:8px; text-transform:uppercase; letter-spacing:.5px; }
+  .form-group input, .form-group select {
+    width:100%; padding:13px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(201,168,76,0.3);
+    border-radius: var(--radius-sm);
+    color:var(--white); font-size:15px; font-family:'Inter',sans-serif;
+    outline:none; transition: border .2s, background .2s;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+  .form-group input::placeholder { color:var(--text-muted); }
+  .form-group select option { background: var(--navy-mid); color:#fff; }
+
+  .btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 28px; border-radius:30px; border:none;
+    font-size:15px; font-weight:700; cursor:pointer;
+    transition: all .2s; letter-spacing:.3px; font-family:'Inter',sans-serif;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+    box-shadow: 0 6px 20px rgba(201,168,76,0.4);
+  }
+  .btn-gold:hover { transform:translateY(-2px); box-shadow: 0 10px 28px rgba(201,168,76,0.5); }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+  }
+  .btn-outline:hover { background: rgba(201,168,76,0.1); }
+  .btn-danger {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color:#fff;
+  }
+  .btn-success {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color:#fff;
+  }
+  .btn-full { width:100%; }
+
+  /* ── EXAM LAYOUT ── */
+  #page-exam { padding:24px 16px; }
+  #page-exam.active { display:grid; }
+  .exam-layout { display:grid; grid-template-columns:1fr 280px; gap:20px; max-width:1280px; margin:0 auto; align-items:start; }
+  @media(max-width:900px){ .exam-layout { grid-template-columns:1fr; } }
+
+  /* Dashboard */
+  .dashboard-card { position:sticky; top:90px; }
+  .dash-title { font-size:13px; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:1px; margin-bottom:18px; }
+  .dash-stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+  .stat-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius:10px; padding:14px 10px; text-align:center;
+  }
+  .stat-num { font-size:24px; font-weight:800; color:var(--gold-light); }
+  .stat-lbl { font-size:10px; color:var(--text-muted); font-weight:500; text-transform:uppercase; margin-top:2px; }
+
+  /* Progress bar */
+  .progress-wrap { margin-bottom:20px; }
+  .progress-label { display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:6px; }
+  .progress-bar { height:8px; background:rgba(255,255,255,0.1); border-radius:4px; overflow:hidden; }
+  .progress-fill { height:100%; background: linear-gradient(90deg,var(--gold),var(--gold-light)); border-radius:4px; transition:width .3s; }
+
+  /* Palette */
+  .palette-grid { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin-bottom:20px; }
+  .pal-btn {
+    aspect-ratio:1; border-radius:6px; border:none; cursor:pointer;
+    font-size:10px; font-weight:700; background:rgba(255,255,255,0.08);
+    color:var(--text-muted); transition:all .15s;
+  }
+  .pal-btn:hover { background:rgba(201,168,76,0.2); color:var(--gold); }
+  .pal-btn.answered { background:var(--gold); color:var(--navy); }
+  .pal-btn.current  { border:2px solid var(--gold-light); background:rgba(201,168,76,0.3); color:#fff; }
+  .pal-btn.reviewed { background:#8b5cf6; color:#fff; }
+
+  .palette-legend { display:flex; flex-direction:column; gap:6px; }
+  .leg-item { display:flex; align-items:center; gap:8px; font-size:11px; color:var(--text-muted); }
+  .leg-dot { width:14px; height:14px; border-radius:3px; flex-shrink:0; }
+
+  /* ── QUESTION CARD ── */
+  .question-card {}
+  .qcard-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
+  .q-badge {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color:var(--navy); padding:6px 18px; border-radius:20px;
+    font-size:13px; font-weight:800;
+  }
+  .q-mark-btn {
+    background:rgba(139,92,246,0.2); border:1px solid #8b5cf6;
+    color:#c4b5fd; padding:6px 14px; border-radius:20px;
+    font-size:12px; font-weight:600; cursor:pointer;
+    transition:all .2s; font-family:'Inter',sans-serif;
+  }
+  .q-mark-btn:hover, .q-mark-btn.marked { background:#8b5cf6; color:#fff; }
+
+  .question-text {
+    font-size:18px; font-weight:600; line-height:1.65;
+    color:var(--white); margin-bottom:28px;
+  }
+  .options-grid { display:flex; flex-direction:column; gap:12px; margin-bottom:32px; }
+  .option-btn {
+    display:flex; align-items:center; gap:16px;
+    padding:16px 20px; border-radius:12px;
+    border: 1.5px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04);
+    cursor:pointer; color:var(--white);
+    font-size:15px; font-weight:500; text-align:left;
+    transition:all .18s; font-family:'Inter',sans-serif;
+  }
+  .option-btn:hover { border-color:var(--gold); background:rgba(201,168,76,0.08); }
+  .option-btn.selected { border-color:var(--gold); background:rgba(201,168,76,0.15); color:var(--gold-light); }
+  .opt-letter {
+    width:32px; height:32px; flex-shrink:0; border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700; transition:all .18s;
+  }
+  .option-btn.selected .opt-letter { background:var(--gold); color:var(--navy); }
+
+  .qcard-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+
+  /* ── RESULT ── */
+  #page-result { padding:40px 16px; }
+  #page-result.active { display:block; }
+  .result-wrap { max-width:800px; margin:0 auto; }
+  .result-card { text-align:center; }
+  .result-badge {
+    width:110px; height:110px; border-radius:50%; margin:0 auto 24px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:48px;
+  }
+  .result-badge.pass { background: radial-gradient(circle, #16a34a, #22c55e); box-shadow:0 0 40px rgba(34,197,94,0.4); }
+  .result-badge.fail { background: radial-gradient(circle, #dc2626, #ef4444); box-shadow:0 0 40px rgba(239,68,68,0.4); }
+  .result-verdict { font-family:'Playfair Display',serif; font-size:32px; margin-bottom:6px; }
+  .result-verdict.pass { color: var(--success); }
+  .result-verdict.fail { color: var(--danger); }
+  .result-subtitle { color:var(--text-muted); margin-bottom:30px; font-size:14px; }
+
+  .result-cert {
+    background: linear-gradient(145deg, rgba(201,168,76,0.08), rgba(17,34,64,0.95));
+    border: 2px solid var(--gold);
+    border-radius:20px; padding:36px 30px; margin-bottom:28px;
+    position:relative; overflow:hidden;
+  }
+  .result-cert::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.05) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .cert-inst { font-size:13px; color:var(--gold); font-weight:700; text-transform:uppercase; letter-spacing:2px; margin-bottom:8px; }
+  .cert-title { font-family:'Playfair Display',serif; font-size:22px; color:var(--gold-light); margin-bottom:24px; }
+  .cert-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+  .cert-item { background:rgba(255,255,255,0.05); border:1px solid rgba(201,168,76,0.2); border-radius:10px; padding:16px 10px; }
+  .cert-item .val { font-size:18px; font-weight:800; color:var(--gold-light); }
+  .cert-item .key { font-size:10px; color:var(--text-muted); margin-top:4px; font-weight:500; text-transform:uppercase; }
+  .cert-divider { border:none; border-top:1px solid rgba(201,168,76,0.2); margin:20px 0; }
+  .cert-big-score { font-size:56px; font-weight:800; color:var(--gold-light); line-height:1; }
+  .cert-pct-label { font-size:14px; color:var(--text-muted); margin-top:4px; }
+  .cert-pass-badge {
+    display:inline-block; padding:8px 30px; border-radius:30px;
+    font-size:14px; font-weight:700; margin-top:16px; letter-spacing:1px;
+  }
+  .cert-pass-badge.pass { background: linear-gradient(135deg, #16a34a, #22c55e); color:#fff; }
+  .cert-pass-badge.fail { background: linear-gradient(135deg, #dc2626, #ef4444); color:#fff; }
+
+  .result-actions { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+
+  /* ── ADMIN ── */
+  #page-admin { padding:30px 16px; }
+  #page-admin.active { display:block; }
+  .admin-wrap { max-width:1100px; margin:0 auto; }
+  .admin-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; flex-wrap:wrap; gap:12px; }
+  .admin-header h2 { font-family:'Playfair Display',serif; font-size:26px; color:var(--gold-light); }
+  .admin-toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+  .admin-toolbar input {
+    padding:10px 16px; border-radius:8px;
+    background:rgba(255,255,255,0.06); border:1px solid rgba(201,168,76,0.3);
+    color:#fff; font-size:14px; font-family:'Inter',sans-serif; flex:1; min-width:160px;
+    outline:none;
+  }
+  .admin-toolbar input:focus { border-color:var(--gold); }
+  .results-table-wrap { overflow-x:auto; border-radius:12px; margin-bottom:20px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  thead { background: linear-gradient(90deg, var(--navy-light), var(--navy-mid)); }
+  thead th { padding:14px 12px; text-align:left; color:var(--gold); font-weight:700; text-transform:uppercase; font-size:11px; letter-spacing:.5px; white-space:nowrap; }
+  tbody tr { border-bottom:1px solid rgba(255,255,255,0.06); transition:background .15s; }
+  tbody tr:hover { background:rgba(201,168,76,0.05); }
+  tbody td { padding:13px 12px; color:var(--white); }
+  .badge { padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+  .badge-pass { background:rgba(34,197,94,0.2); color:#22c55e; }
+  .badge-fail { background:rgba(239,68,68,0.2); color:#ef4444; }
+  .del-btn { background:none; border:none; color:#ef4444; cursor:pointer; font-size:16px; padding:4px 8px; border-radius:4px; }
+  .del-btn:hover { background:rgba(239,68,68,0.15); }
+  .empty-state { text-align:center; padding:60px; color:var(--text-muted); }
+  .empty-state .ei { font-size:48px; margin-bottom:12px; }
+
+  /* Modal */
+  .modal-overlay {
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,0.7); z-index:200;
+    align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-overlay.open { display:flex; }
+  .modal-box {
+    background: linear-gradient(145deg, var(--navy-mid), #0a1628);
+    border:1px solid var(--gold);
+    border-radius:20px; padding:36px; max-width:440px; width:100%;
+    text-align:center; box-shadow:0 30px 80px rgba(0,0,0,0.6);
+    animation: modalIn .3s ease;
+  }
+  @keyframes modalIn { from { transform:scale(0.85); opacity:0; } to { transform:scale(1); opacity:1; } }
+  .modal-icon { font-size:52px; margin-bottom:16px; }
+  .modal-title { font-family:'Playfair Display',serif; font-size:22px; color:var(--gold-light); margin-bottom:10px; }
+  .modal-text  { color:var(--text-muted); font-size:14px; line-height:1.6; margin-bottom:24px; }
+  .modal-actions { display:flex; gap:12px; justify-content:center; }
+
+  /* Tab warning */
+  .tab-warning {
+    display:none; position:fixed; top:80px; left:50%; transform:translateX(-50%);
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color:#fff; padding:12px 28px; border-radius:30px;
+    font-weight:700; font-size:14px; z-index:150;
+    box-shadow: 0 8px 24px rgba(239,68,68,0.5);
+    animation: slideDown .3s ease;
+  }
+  @keyframes slideDown { from { top:60px; opacity:0; } to { top:80px; opacity:1; } }
+
+  /* Admin Login */
+  #page-admin-login { display:flex; align-items:center; justify-content:center; min-height:calc(100vh - 70px); padding:20px; }
+  #page-admin-login.active { display:flex; }
+  .admin-login-card { width:100%; max-width:400px; text-align:center; }
+  .admin-login-card h2 { font-family:'Playfair Display',serif; font-size:26px; color:var(--gold-light); margin-bottom:6px; }
+  .admin-login-card p { color:var(--text-muted); font-size:13px; margin-bottom:28px; }
+  #admin-pw-error { color:var(--danger); font-size:13px; margin-top:8px; min-height:20px; }
+
+  /* Welcome page */
+  #page-welcome { display:flex; align-items:center; justify-content:center; min-height:calc(100vh - 70px); padding:20px; text-align:center; }
+  #page-welcome.active { display:flex; }
+  .welcome-content { max-width:600px; }
+  .welcome-icon { font-size:72px; margin-bottom:24px; }
+  .welcome-content h2 { font-family:'Playfair Display',serif; font-size:34px; color:var(--gold-light); margin-bottom:14px; }
+  .welcome-content p { color:var(--text-muted); font-size:15px; line-height:1.7; margin-bottom:32px; }
+  .info-pills { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:32px; }
+  .pill { background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); border-radius:30px; padding:8px 20px; font-size:13px; color:var(--gold); font-weight:600; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:rgba(255,255,255,0.03); }
+  ::-webkit-scrollbar-thumb { background:rgba(201,168,76,0.3); border-radius:3px; }
+
+  /* Notification toast */
+  #toast {
+    position:fixed; bottom:28px; right:28px; z-index:300;
+    background: var(--navy-light); border:1px solid var(--gold);
+    color:var(--white); padding:14px 22px; border-radius:12px;
+    font-size:14px; font-weight:600; opacity:0; pointer-events:none;
+    transform:translateY(10px); transition:all .3s;
+    max-width:320px;
+  }
+  #toast.show { opacity:1; pointer-events:auto; transform:translateY(0); }
+
+  @media(max-width:600px){
+    .cert-grid { grid-template-columns:repeat(2,1fr); }
+    .question-text { font-size:16px; }
+    header { padding:12px 16px; }
+    .header-info h1 { font-size:14px; }
+    .palette-grid { grid-template-columns:repeat(10,1fr); }
+    .card { padding:22px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- TAB WARNING -->
+<div class="tab-warning" id="tab-warning">⚠️ Tab switch detected! Exam may auto-submit.</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-logo">
+    <div class="logo-circle">A</div>
+    <div class="header-info">
+      <h1>Aura Institute &amp; Technology</h1>
+      <p id="header-subtitle">Python Assessment Test</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div id="timer-display">60:00</div>
+    <button class="btn btn-outline" onclick="goAdmin()" style="padding:8px 16px;font-size:12px;">Admin</button>
+  </div>
+</header>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ===== WELCOME PAGE ===== -->
+<div class="page active" id="page-welcome">
+  <div class="welcome-content">
+    <div class="welcome-icon">🐍</div>
+    <h2>Python Assessment Test</h2>
+    <p>Welcome to the official Python Assessment by Aura Institute &amp; Technology. Test your knowledge from basics to while loops with 100 MCQ questions.</p>
+    <div class="info-pills">
+      <span class="pill">📋 100 Questions</span>
+      <span class="pill">⏱️ 60 Minutes</span>
+      <span class="pill">🎯 1 Mark Each</span>
+      <span class="pill">✅ Pass: 40%</span>
+    </div>
+    <button class="btn btn-gold" onclick="showPage('register')" style="font-size:16px;padding:16px 48px;">Start Assessment →</button>
+  </div>
+</div>
+
+<!-- ===== REGISTER PAGE ===== -->
+<div class="page" id="page-register">
+  <div class="reg-card card">
+    <div class="reg-header">
+      <div class="reg-logo-big">A</div>
+      <h2>Student Registration</h2>
+      <p>Fill in your details to begin the Python Assessment</p>
+    </div>
+    <div class="form-group">
+      <label>Student Name *</label>
+      <input type="text" id="reg-name" placeholder="Enter your full name" maxlength="80">
+    </div>
+    <div class="form-group">
+      <label>Mobile Number *</label>
+      <input type="tel" id="reg-mobile" placeholder="Enter 10-digit mobile number" maxlength="15">
+    </div>
+    <div class="form-group">
+      <label>Email ID <span style="color:var(--text-muted);font-size:11px;font-weight:400;">(Optional)</span></label>
+      <input type="email" id="reg-email" placeholder="Enter your email address">
+    </div>
+    <div class="form-group">
+      <label>Course Name *</label>
+      <select id="reg-course">
+        <option value="">-- Select Your Course --</option>
+        <option>Python Programming</option>
+        <option>Full Stack Development</option>
+        <option>Data Science</option>
+        <option>Machine Learning</option>
+        <option>AI & Deep Learning</option>
+        <option>Web Development</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <button class="btn btn-gold btn-full" onclick="startExam()">Begin Exam →</button>
+    <p id="reg-error" style="color:var(--danger);font-size:13px;margin-top:12px;text-align:center;min-height:18px;"></p>
+  </div>
+</div>
+
+<!-- ===== EXAM PAGE ===== -->
+<div class="page" id="page-exam">
+  <div class="exam-layout">
+    <!-- LEFT: Question -->
+    <div class="question-card card">
+      <div class="qcard-header">
+        <span class="q-badge" id="q-counter">Q 1 / 100</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="q-status" style="font-size:12px;color:var(--text-muted);"></span>
+          <button class="q-mark-btn" id="mark-btn" onclick="toggleMark()">🚩 Mark for Review</button>
+        </div>
+      </div>
+      <div class="question-text" id="question-text"></div>
+      <div class="options-grid" id="options-grid"></div>
+      <div class="qcard-footer">
+        <button class="btn btn-outline" id="prev-btn" onclick="navigate(-1)">← Previous</button>
+        <button class="btn btn-gold" id="next-btn" onclick="navigate(1)">Next →</button>
+        <button class="btn btn-danger" onclick="confirmSubmit()" style="margin-left:auto;">Submit Exam</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: Dashboard -->
+    <div class="dashboard-card card">
+      <div class="dash-title">📊 Dashboard</div>
+      <div class="dash-stats">
+        <div class="stat-box"><div class="stat-num">100</div><div class="stat-lbl">Total</div></div>
+        <div class="stat-box"><div class="stat-num" id="dash-answered">0</div><div class="stat-lbl">Answered</div></div>
+        <div class="stat-box"><div class="stat-num" id="dash-remaining">100</div><div class="stat-lbl">Remaining</div></div>
+        <div class="stat-box"><div class="stat-num" id="dash-marked">0</div><div class="stat-lbl">Marked</div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Progress</span><span id="prog-pct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+      <div class="dash-title">Question Palette</div>
+      <div class="palette-grid" id="palette-grid"></div>
+      <div class="palette-legend">
+        <div class="leg-item"><div class="leg-dot" style="background:var(--gold)"></div>Answered</div>
+        <div class="leg-item"><div class="leg-dot" style="background:rgba(255,255,255,0.08);border:2px solid var(--gold-light)"></div>Current</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#8b5cf6"></div>Marked for Review</div>
+        <div class="leg-item"><div class="leg-dot" style="background:rgba(255,255,255,0.08)"></div>Not Answered</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RESULT PAGE ===== -->
+<div class="page" id="page-result">
+  <div class="result-wrap">
+    <div class="result-card card" id="result-card">
+      <div class="result-badge" id="result-badge">🏆</div>
+      <div class="result-verdict" id="result-verdict"></div>
+      <div class="result-subtitle" id="result-subtitle"></div>
+
+      <div class="result-cert">
+        <div class="cert-inst">Aura Institute &amp; Technology</div>
+        <div class="cert-title">Python Assessment Result</div>
+        <div class="cert-grid" id="cert-grid"></div>
+        <hr class="cert-divider">
+        <div class="cert-big-score" id="cert-score"></div>
+        <div class="cert-pct-label">out of 100 marks</div>
+        <div><span class="cert-pass-badge" id="cert-badge"></span></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-gold" id="whatsapp-btn" onclick="sendWhatsApp()">📱 Share on WhatsApp</button>
+        <button class="btn btn-outline" onclick="downloadExcel()">📥 Download Excel</button>
+        <button class="btn btn-outline" onclick="retakeExam()">🔄 Retake Exam</button>
+      </div>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:16px;text-align:center;">Result auto-saved. Admin can view all results in the Admin Panel.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN LOGIN ===== -->
+<div class="page" id="page-admin-login">
+  <div class="admin-login-card card">
+    <h2>🔐 Admin Panel</h2>
+    <p>Enter administrator password to access results</p>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="admin-pw" placeholder="Enter password" onkeydown="if(event.key==='Enter')adminLogin()">
+    </div>
+    <p id="admin-pw-error"></p>
+    <button class="btn btn-gold btn-full" onclick="adminLogin()">Login</button>
+    <button class="btn btn-outline btn-full" onclick="showPage('welcome')" style="margin-top:10px;">← Back</button>
+  </div>
+</div>
+
+<!-- ===== ADMIN PAGE ===== -->
+<div class="page" id="page-admin">
+  <div class="admin-wrap">
+    <div class="admin-header">
+      <h2>📊 Admin Panel – Results</h2>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-gold" onclick="exportAllExcel()">📥 Export All</button>
+        <button class="btn btn-danger" onclick="clearAllResults()">🗑 Clear All</button>
+        <button class="btn btn-outline" onclick="adminLogout()">Logout</button>
+      </div>
+    </div>
+    <div class="admin-toolbar">
+      <input type="text" id="search-name" placeholder="Search by name..." oninput="renderAdminTable()">
+      <input type="text" id="search-mobile" placeholder="Search by mobile..." oninput="renderAdminTable()">
+    </div>
+    <div class="results-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Course</th>
+            <th>Correct</th>
+            <th>Wrong</th>
+            <th>Marks</th>
+            <th>%</th>
+            <th>Result</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="admin-tbody"></tbody>
+      </table>
+    </div>
+    <div id="admin-empty" class="empty-state" style="display:none;">
+      <div class="ei">📋</div>
+      <p>No results found.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="modal-submit">
+  <div class="modal-box">
+    <div class="modal-icon">📝</div>
+    <div class="modal-title">Submit Exam?</div>
+    <div class="modal-text" id="modal-text">Are you sure you want to submit the exam?</div>
+    <div class="modal-actions">
+      <button class="btn btn-danger" onclick="submitExam()">Yes, Submit</button>
+      <button class="btn btn-outline" onclick="closeModal('modal-submit')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TAB SUBMIT MODAL -->
+<div class="modal-overlay" id="modal-tabsubmit">
+  <div class="modal-box">
+    <div class="modal-icon">⚠️</div>
+    <div class="modal-title">Auto-Submit Warning</div>
+    <div class="modal-text">You have switched tabs multiple times. The exam will be auto-submitted!</div>
+    <div class="modal-actions">
+      <button class="btn btn-danger" onclick="submitExam();closeModal('modal-tabsubmit')">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════
+// 100 MCQ QUESTIONS
+// ════════════════════════════════════════════
+const QUESTIONS = [
+  { q:"What is Python?", opts:["A compiled language","An interpreted high-level programming language","A markup language","An assembly language"], ans:1 },
+  { q:"Which keyword is used to define a function in Python?", opts:["function","def","fun","define"], ans:1 },
+  { q:"What is the output of print(type(5))?", opts:["<class 'int'>","<class 'float'>","<class 'str'>","<class 'num'>"], ans:0 },
+  { q:"Which of the following is a valid variable name in Python?", opts:["2name","_name","name-1","name 1"], ans:1 },
+  { q:"What symbol is used for single-line comments in Python?", opts:["//","/*","#","--"], ans:2 },
+  { q:"What is the output of print(10 // 3)?", opts:["3.33","3","4","10"], ans:1 },
+  { q:"Which data type is used to store True or False in Python?", opts:["int","str","bool","bit"], ans:2 },
+  { q:"What does len() function return?", opts:["Sum of elements","Length of an object","Maximum element","Type of object"], ans:1 },
+  { q:"Which function is used to get user input in Python 3?", opts:["raw_input()","input()","get()","scan()"], ans:1 },
+  { q:"What is the output of print(2 ** 3)?", opts:["6","8","9","5"], ans:1 },
+  { q:"Which of the following is NOT a Python data type?", opts:["list","tuple","array","dict"], ans:2 },
+  { q:"What is the correct way to create a string in Python?", opts:["x = 'Hello'","x = Hello","x = (Hello)","x = [Hello]"], ans:0 },
+  { q:"Which method is used to convert a string to uppercase?", opts:["upper()","toUpper()","capitalize()","upcase()"], ans:0 },
+  { q:"What is the index of the first element in a Python list?", opts:["1","-1","0","None"], ans:2 },
+  { q:"What does the 'pass' statement do?", opts:["Exits the program","Does nothing (placeholder)","Skips to the next loop","Raises an exception"], ans:1 },
+  { q:"What is the output of print('Hello' + ' ' + 'World')?", opts:["HelloWorld","Hello World","Hello+World","Error"], ans:1 },
+  { q:"Which built-in function returns the absolute value of a number?", opts:["abs()","absolute()","mod()","pos()"], ans:0 },
+  { q:"What is the keyword used to handle exceptions in Python?", opts:["catch","try","error","handle"], ans:1 },
+  { q:"Which of the following creates an empty dictionary?", opts:["d = []","d = ()","d = {}","d = set()"], ans:2 },
+  { q:"What is the output of print(bool(0))?", opts:["True","False","0","None"], ans:1 },
+  { q:"How do you start a Python comment?", opts:["//","<!--","#","/*"], ans:2 },
+  { q:"Which operator checks equality in Python?", opts:["=","==","===","!="], ans:1 },
+  { q:"What method adds an item to the end of a list?", opts:["add()","append()","insert()","push()"], ans:1 },
+  { q:"What is the result of type('123')?", opts:["<class 'int'>","<class 'str'>","<class 'float'>","<class 'num'>"], ans:1 },
+  { q:"Which statement is used to exit a loop in Python?", opts:["exit","stop","break","return"], ans:2 },
+  { q:"What is the output of print(3 % 2)?", opts:["1","0","1.5","3"], ans:0 },
+  { q:"Which keyword is used to import a module?", opts:["include","require","import","use"], ans:2 },
+  { q:"What does print(range(5)) output in Python 3?", opts:["[0,1,2,3,4]","range(0,5)","0 1 2 3 4","(0,1,2,3,4)"], ans:1 },
+  { q:"Which of the following is immutable in Python?", opts:["list","dict","set","tuple"], ans:3 },
+  { q:"What is the correct syntax for a Python if statement?", opts:["if x > 0 then:","if (x > 0):","if x > 0:","if x > 0 {"], ans:2 },
+  { q:"What does the int() function do?", opts:["Converts to integer","Checks if integer","Returns integer range","Creates integer list"], ans:0 },
+  { q:"Which method removes all items from a list?", opts:["delete()","remove()","clear()","empty()"], ans:2 },
+  { q:"What is the output of print(10 / 2)?", opts:["5","5.0","2","10"], ans:1 },
+  { q:"What keyword is used to create a class in Python?", opts:["object","struct","class","type"], ans:2 },
+  { q:"Which function returns the maximum value from a list?", opts:["max()","maximum()","biggest()","high()"], ans:0 },
+  { q:"What does the 'continue' statement do in a loop?", opts:["Exits the loop","Skips current iteration","Pauses the loop","Restarts the loop"], ans:1 },
+  { q:"How do you create a tuple in Python?", opts:["t = [1,2,3]","t = {1,2,3}","t = (1,2,3)","t = <1,2,3>"], ans:2 },
+  { q:"What is the output of print(bool('')))?", opts:["True","False","Error","None"], ans:1 },
+  { q:"Which method converts a list to a set?", opts:["toset()","set()","convert()","setify()"], ans:1 },
+  { q:"What is the output of print('Python'[0])?", opts:["P","y","Python","n"], ans:0 },
+  { q:"Which loop is best when the number of iterations is unknown?", opts:["for loop","while loop","do-while loop","nested loop"], ans:1 },
+  { q:"What does while True: create?", opts:["A one-time loop","An infinite loop","A conditional loop","A timed loop"], ans:1 },
+  { q:"What is the output of: x=0 while x<3: x+=1 print(x) (final value)?", opts:["0","3","2","1"], ans:1 },
+  { q:"Which keyword exits a while loop?", opts:["exit","stop","break","continue"], ans:2 },
+  { q:"What does 'continue' do inside a while loop?", opts:["Exits loop","Skips rest of current iteration","Restarts loop from beginning","Ends program"], ans:1 },
+  { q:"What is the output of: x=5 while x>0: x-=2 print(x)?", opts:["5 3 1 -1","5 4 3 2 1","5 3 1","5 3"], ans:2 },
+  { q:"What will happen if a while loop condition never becomes False?", opts:["Loop runs once","Syntax Error","Infinite loop","Loop is skipped"], ans:2 },
+  { q:"Which of the following is a valid while loop?", opts:["while x=5:","while (x<5)","while x<5:","while x<5"], ans:2 },
+  { q:"What is the output of: i=1 while i<=3: print(i) i+=1 (last printed)?", opts:["1","2","3","4"], ans:2 },
+  { q:"What does range(1,10,2) generate?", opts:["1,2,3,...,10","1,3,5,7,9","2,4,6,8","1,3,5,7,9,11"], ans:1 },
+  { q:"What is the output of: for i in range(3): print(i)?", opts:["1 2 3","0 1 2","0 1 2 3","1 2"], ans:1 },
+  { q:"Which is correct to iterate over a list called 'fruits'?", opts:["for fruits in item:","for item in fruits:","foreach item in fruits:","for(item in fruits):"], ans:1 },
+  { q:"What does 'in' keyword check in Python?", opts:["Assignment","Membership","Comparison","Type"], ans:1 },
+  { q:"What is the output of: print(list(range(5)))?", opts:["[1,2,3,4,5]","[0,1,2,3,4]","(0,1,2,3,4)","range(5)"], ans:1 },
+  { q:"Which statement is used to skip printing 3: for i in range(5): if i==3: ___ print(i)?", opts:["break","return","pass","continue"], ans:3 },
+  { q:"What is the correct way to print 1 to 10 with while loop?", opts:["i=0 while i<10: print(i) i+=1","i=1 while i<=10: print(i) i+=1","i=1 while i<10: print(i)","i=0 while i<=10: print(i)"], ans:1 },
+  { q:"What is the output of print(len([1,2,3,4,5]))?", opts:["4","5","6","3"], ans:1 },
+  { q:"What does pop() do on a list?", opts:["Adds an element","Removes and returns last element","Clears the list","Returns length"], ans:1 },
+  { q:"Which is the correct way to check 'not equal' in Python?", opts:["<>","!=","=/=","not =="], ans:1 },
+  { q:"What is the output of print('5' * 3)?", opts:["15","555","Error","5+5+5"], ans:1 },
+  { q:"Which method sorts a list in place?", opts:["sort()","sorted()","order()","arrange()"], ans:0 },
+  { q:"What is a lambda function?", opts:["A named function","An anonymous function","A class method","A built-in function"], ans:1 },
+  { q:"What does str() do?", opts:["Creates a string object","Converts to string","Checks if string","All of the above"], ans:1 },
+  { q:"Which of the following creates a set?", opts:["s = []","s = ()","s = {}","s = {1,2,3}"], ans:3 },
+  { q:"What is the output of print('Hello'[-1])?", opts:["H","o","e","Error"], ans:1 },
+  { q:"What is a docstring in Python?", opts:["A comment inside a string","A string literal used as documentation","A special variable","None of above"], ans:1 },
+  { q:"Which method finds a substring in a string?", opts:["locate()","find()","search()","index()"], ans:1 },
+  { q:"What is the output of print(10 > 5 and 3 < 7)?", opts:["True","False","Error","None"], ans:0 },
+  { q:"Which of the following is a mutable data type?", opts:["str","tuple","int","list"], ans:3 },
+  { q:"What does the 'else' clause in a try-except block do?", opts:["Runs if exception occurs","Runs if no exception","Always runs","Skips the try block"], ans:1 },
+  { q:"What is the output of print(not True)?", opts:["True","False","None","Error"], ans:1 },
+  { q:"Which function returns a sorted list from iterable?", opts:["sort()","sorted()","order()","arrange()"], ans:1 },
+  { q:"What is the output of [1,2,3]+[4,5]?", opts:["[1,2,3,4,5]","Error","[1,2,3][4,5]","[5,7]"], ans:0 },
+  { q:"How to get keys of a dictionary?", opts:["dict.values()","dict.items()","dict.keys()","dict.all()"], ans:2 },
+  { q:"What does 'global' keyword do in Python?", opts:["Creates global variable","Allows access to global variable inside function","Deletes a global variable","None"], ans:1 },
+  { q:"What is the output of print(round(3.567,2))?", opts:["3.5","3.56","3.57","3.6"], ans:2 },
+  { q:"Which of the following is used for floor division?", opts:["/","//","%","**"], ans:1 },
+  { q:"What is the output of print(type([]))?", opts:["<class 'tuple'>","<class 'list'>","<class 'dict'>","<class 'set'>"], ans:1 },
+  { q:"What does enumerate() do?", opts:["Counts elements","Returns index-value pairs","Converts to number","Sorts the list"], ans:1 },
+  { q:"What is list comprehension?", opts:["A method to copy lists","A concise way to create lists","A way to delete lists","None"], ans:1 },
+  { q:"What does zip() function do?", opts:["Compresses files","Combines two iterables element-wise","Sorts two lists","Filters elements"], ans:1 },
+  { q:"What is the output of bool([])?", opts:["True","False","Error","None"], ans:1 },
+  { q:"What does split() method do on a string?", opts:["Joins strings","Splits string into list","Removes spaces","Counts words"], ans:1 },
+  { q:"What is the output of 'abc'.upper()?", opts:["abc","ABC","Abc","ABc"], ans:1 },
+  { q:"Which function maps a function to each element of an iterable?", opts:["apply()","map()","filter()","reduce()"], ans:1 },
+  { q:"What is a generator in Python?", opts:["A list creator","A function using yield to generate values lazily","A class method","A type of loop"], ans:1 },
+  { q:"What does 'yield' keyword do?", opts:["Returns value and exits","Pauses function and returns value","Prints value","Creates variable"], ans:1 },
+  { q:"What is the output of print(type({}))?", opts:["<class 'set'>","<class 'dict'>","<class 'list'>","<class 'tuple'>"], ans:1 },
+  { q:"Which method joins list elements into a string?", opts:["concat()","join()","merge()","combine()"], ans:1 },
+  { q:"What does 'finally' block do in try-except?", opts:["Runs only on error","Runs only on success","Always runs","Skips on error"], ans:2 },
+  { q:"What is the output of print(min([5,3,8,1,4]))?", opts:["5","3","1","8"], ans:2 },
+  { q:"What does isinstance() check?", opts:["If object is an instance of a class","If two objects are equal","Type of variable","Length of object"], ans:0 },
+  { q:"What is the output of print(2==2.0)?", opts:["True","False","Error","None"], ans:0 },
+  { q:"What does the 'del' keyword do?", opts:["Deletes a variable","Loops over items","Creates a copy","Defines function"], ans:0 },
+  { q:"What is the output of print([0]*3)?", opts:["[0]","[0,0,0]","3","[0,0]"], ans:1 },
+  { q:"What does the 'in' operator do in a for loop?", opts:["Checks membership","Iterates over iterable","Assigns value","Compares values"], ans:1 },
+  { q:"What is the output of: x=10 while x>0: x-=3 (what is x at end)?", opts:["-2","1","-1","0"], ans:0 },
+  { q:"Which keyword is used to define a subclass?", opts:["extends","inherits","class Child(Parent):","subclass"], ans:2 },
+  { q:"What does __init__ method do in a class?", opts:["Destroys object","Initializes object","Prints object","Copies object"], ans:1 },
+  { q:"What is the output of print('Python'.replace('P','J'))?", opts:["Jython","Python","pyton","Error"], ans:0 },
+  { q:"Which method checks if a string starts with a specific value?", opts:["startWith()","starts()","startswith()","begins()"], ans:2 },
+  { q:"What does a while loop check?", opts:["A sequence","A condition","A number","A list"], ans:1 },
+];
+
+// ════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════
+let student = {}, answers = new Array(100).fill(null), marked = new Array(100).fill(false);
+let currentQ = 0, timerInterval = null, timeLeft = 3600, examStarted = false;
+let tabSwitches = 0;
+const ADMIN_PASS = 'Aura@123';
+const STORAGE_KEYS = { student:'aura_student', answers:'aura_answers', marked:'aura_marked', time:'aura_time', results:'aura_results', page:'aura_page' };
+
+// ════════════════════════════════════════════
+// SECURITY
+// ════════════════════════════════════════════
+document.addEventListener('contextmenu', e => { if(examStarted) e.preventDefault(); });
+document.addEventListener('copy', e  => { if(examStarted) e.preventDefault(); });
+document.addEventListener('cut',  e  => { if(examStarted) e.preventDefault(); });
+document.addEventListener('paste',e  => { if(examStarted) e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  if(examStarted && (e.ctrlKey || e.metaKey)) {
+    if(['c','x','v','u','s','a'].includes(e.key.toLowerCase())) e.preventDefault();
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if(!examStarted || document.visibilityState === 'visible') return;
+  tabSwitches++;
+  const w = document.getElementById('tab-warning');
+  w.style.display = 'block';
+  w.textContent = `⚠️ Tab switch #${tabSwitches} detected! Exam may auto-submit.`;
+  setTimeout(()=>{ w.style.display='none'; }, 3000);
+  if(tabSwitches >= 3) {
+    openModal('modal-tabsubmit');
+    setTimeout(()=>{ submitExam(); }, 5000);
+  }
+});
+
+// ════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+}
+
+function goAdmin() {
+  if(examStarted) { toast('Please finish or submit the exam first.'); return; }
+  showPage('admin-login');
+}
+
+// ════════════════════════════════════════════
+// REGISTRATION
+// ════════════════════════════════════════════
+function startExam() {
+  const name   = document.getElementById('reg-name').value.trim();
+  const mobile = document.getElementById('reg-mobile').value.trim();
+  const email  = document.getElementById('reg-email').value.trim();
+  const course = document.getElementById('reg-course').value;
+  const errEl  = document.getElementById('reg-error');
+
+  if(!name)   { errEl.textContent='Please enter your name.'; return; }
+  if(!mobile || !/^\d{10}$/.test(mobile)) { errEl.textContent='Please enter a valid 10-digit mobile number.'; return; }
+  if(!course) { errEl.textContent='Please select your course.'; return; }
+  errEl.textContent='';
+
+  student = { name, mobile, email, course };
+  answers = new Array(100).fill(null);
+  marked  = new Array(100).fill(false);
+  timeLeft = 3600;
+  currentQ = 0;
+  tabSwitches = 0;
+  examStarted = true;
+
+  // Check for saved state
+  const saved = localStorage.getItem(STORAGE_KEYS.answers);
+  if(saved) {
+    const savedStudent = JSON.parse(localStorage.getItem(STORAGE_KEYS.student)||'null');
+    if(savedStudent && savedStudent.mobile === mobile) {
+      answers  = JSON.parse(saved);
+      marked   = JSON.parse(localStorage.getItem(STORAGE_KEYS.marked)||'[]');
+      timeLeft = parseInt(localStorage.getItem(STORAGE_KEYS.time)||'3600');
+      student  = savedStudent;
+      currentQ = parseInt(localStorage.getItem(STORAGE_KEYS.page)||'0');
+    }
+  }
+
+  saveState();
+  buildPalette();
+  renderQuestion();
+  updateDashboard();
+  startTimer();
+  showPage('exam');
+}
+
+// ════════════════════════════════════════════
+// EXAM CORE
+// ════════════════════════════════════════════
+function buildPalette() {
+  const pg = document.getElementById('palette-grid');
+  pg.innerHTML = '';
+  for(let i=0;i<100;i++){
+    const b = document.createElement('button');
+    b.className='pal-btn'; b.id='pal-'+i;
+    b.textContent=i+1;
+    b.onclick=()=>{ currentQ=i; renderQuestion(); updateDashboard(); };
+    pg.appendChild(b);
+  }
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  document.getElementById('q-counter').textContent = `Q ${currentQ+1} / 100`;
+  document.getElementById('question-text').textContent = (currentQ+1)+'. '+q.q;
+
+  const og = document.getElementById('options-grid');
+  og.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((opt,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (answers[currentQ]===i?' selected':'');
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span> ${opt}`;
+    btn.onclick = () => selectAnswer(i);
+    og.appendChild(btn);
+  });
+
+  // Mark btn
+  const mb = document.getElementById('mark-btn');
+  mb.classList.toggle('marked', marked[currentQ]);
+
+  // Prev/Next
+  document.getElementById('prev-btn').disabled = currentQ===0;
+  document.getElementById('next-btn').textContent = currentQ===99 ? 'Review ✓' : 'Next →';
+
+  // Status
+  const qs = document.getElementById('q-status');
+  qs.textContent = answers[currentQ]!==null ? '✅ Answered' : '○ Not answered';
+
+  updatePalette();
+}
+
+function selectAnswer(idx) {
+  answers[currentQ] = idx;
+  saveState();
+  renderQuestion();
+  updateDashboard();
+}
+
+function navigate(dir) {
+  const next = currentQ + dir;
+  if(next>=0 && next<100) { currentQ=next; renderQuestion(); updateDashboard(); }
+  else if(next>=100) confirmSubmit();
+}
+
+function toggleMark() {
+  marked[currentQ] = !marked[currentQ];
+  saveState();
+  renderQuestion();
+  updateDashboard();
+}
+
+function updatePalette() {
+  for(let i=0;i<100;i++){
+    const b = document.getElementById('pal-'+i);
+    if(!b) continue;
+    b.className = 'pal-btn';
+    if(i===currentQ) b.classList.add('current');
+    else if(marked[i]) b.classList.add('reviewed');
+    else if(answers[i]!==null) b.classList.add('answered');
+  }
+}
+
+function updateDashboard() {
+  const answered = answers.filter(a=>a!==null).length;
+  const markedN  = marked.filter(Boolean).length;
+  document.getElementById('dash-answered').textContent  = answered;
+  document.getElementById('dash-remaining').textContent = 100-answered;
+  document.getElementById('dash-marked').textContent    = markedN;
+  const pct = Math.round(answered/100*100);
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-pct').textContent  = pct+'%';
+}
+
+// ════════════════════════════════════════════
+// TIMER
+// ════════════════════════════════════════════
+function startTimer() {
+  const td = document.getElementById('timer-display');
+  td.style.display='block';
+  clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    localStorage.setItem(STORAGE_KEYS.time, timeLeft);
+    const m = Math.floor(timeLeft/60), s = timeLeft%60;
+    td.textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    if(timeLeft<=300) td.classList.add('danger'); else td.classList.remove('danger');
+    if(timeLeft<=0) { clearInterval(timerInterval); toast('⏰ Time up! Auto-submitting...'); setTimeout(submitExam,1500); }
+  },1000);
+}
+
+function stopTimer(){ clearInterval(timerInterval); document.getElementById('timer-display').style.display='none'; }
+
+// ════════════════════════════════════════════
+// SUBMIT
+// ════════════════════════════════════════════
+function confirmSubmit() {
+  const unanswered = answers.filter(a=>a===null).length;
+  document.getElementById('modal-text').textContent =
+    `Answered: ${100-unanswered} / 100. Unanswered: ${unanswered}. Are you sure you want to submit?`;
+  openModal('modal-submit');
+}
+
+function submitExam() {
+  closeModal('modal-submit');
+  stopTimer();
+  examStarted = false;
+  clearState();
+
+  let correct=0, wrong=0, attempted=0;
+  QUESTIONS.forEach((q,i)=>{
+    if(answers[i]!==null){
+      attempted++;
+      if(answers[i]===q.ans) correct++; else wrong++;
+    }
+  });
+
+  const marks = correct;
+  const pct   = Math.round((marks/100)*100);
+  const pass  = pct>=40;
+  const now   = new Date();
+  const dateStr = now.toLocaleString('en-IN');
+
+  const result = { name:student.name, mobile:student.mobile, email:student.email, course:student.course,
+    attempted, correct, wrong, marks, pct, pass, date:dateStr };
+
+  // Save to localStorage
+  const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.results)||'[]');
+  all.push(result);
+  localStorage.setItem(STORAGE_KEYS.results, JSON.stringify(all));
+
+  showResult(result);
+  showPage('result');
+
+  // Auto WhatsApp after 2s
+  setTimeout(()=>{ buildWhatsApp(result); }, 500);
+}
+
+// ════════════════════════════════════════════
+// RESULT
+// ════════════════════════════════════════════
+let currentResult = null;
+
+function showResult(r) {
+  currentResult = r;
+  const badge  = document.getElementById('result-badge');
+  const verdict= document.getElementById('result-verdict');
+  const sub    = document.getElementById('result-subtitle');
+
+  badge.className = 'result-badge ' + (r.pass?'pass':'fail');
+  badge.textContent = r.pass ? '🏆' : '📚';
+  verdict.className = 'result-verdict ' + (r.pass?'pass':'fail');
+  verdict.textContent = r.pass ? 'Congratulations!' : 'Better Luck Next Time';
+  sub.textContent = r.pass
+    ? `Great job, ${r.name}! You have successfully passed the Python Assessment.`
+    : `Don't give up, ${r.name}! Review the topics and try again.`;
+
+  const grid = document.getElementById('cert-grid');
+  grid.innerHTML = `
+    <div class="cert-item"><div class="val">${r.name}</div><div class="key">Student Name</div></div>
+    <div class="cert-item"><div class="val">${r.mobile}</div><div class="key">Mobile</div></div>
+    <div class="cert-item"><div class="val">${r.course}</div><div class="key">Course</div></div>
+    <div class="cert-item"><div class="val">${r.attempted}</div><div class="key">Attempted</div></div>
+    <div class="cert-item"><div class="val" style="color:var(--success)">${r.correct}</div><div class="key">Correct</div></div>
+    <div class="cert-item"><div class="val" style="color:var(--danger)">${r.wrong}</div><div class="key">Wrong</div></div>
+  `;
+
+  document.getElementById('cert-score').textContent = r.marks;
+  const cb = document.getElementById('cert-badge');
+  cb.className = 'cert-pass-badge ' + (r.pass?'pass':'fail');
+  cb.textContent = r.pass ? `PASS — ${r.pct}%` : `FAIL — ${r.pct}%`;
+}
+
+// ════════════════════════════════════════════
+// WHATSAPP
+// ════════════════════════════════════════════
+function buildWhatsApp(r) {
+  const msg = `🎓 *Aura Institute & Technology*\n*Python Assessment Result*\n\n` +
+    `👤 *Student Name:* ${r.name}\n📱 *Mobile Number:* ${r.mobile}\n📚 *Course:* ${r.course}\n\n` +
+    `📋 *Total Questions:* 100\n✍️ *Attempted:* ${r.attempted}\n` +
+    `✅ *Correct Answers:* ${r.correct}\n❌ *Wrong Answers:* ${r.wrong}\n\n` +
+    `🏆 *Final Marks:* ${r.marks}/100\n📊 *Percentage:* ${r.pct}%\n` +
+    `🎯 *Result:* ${r.pass?'✅ PASS':'❌ FAIL'}\n\n📅 *Date & Time:* ${r.date}`;
+  return encodeURIComponent(msg);
+}
+
+function sendWhatsApp() {
+  if(!currentResult) return;
+  const msg = buildWhatsApp(currentResult);
+  window.open(`https://wa.me/919787946841?text=${msg}`, '_blank');
+}
+
+// ════════════════════════════════════════════
+// EXCEL EXPORT (SheetJS via CDN — fallback CSV)
+// ════════════════════════════════════════════
+function downloadExcel(r) {
+  r = r || currentResult;
+  if(!r) return;
+  const rows = [
+    ['Student Name','Mobile Number','Course','Total Questions','Attempted','Correct','Wrong','Marks','Percentage','Result','Date Time'],
+    [r.name, r.mobile, r.course, 100, r.attempted, r.correct, r.wrong, r.marks, r.pct+'%', r.pass?'PASS':'FAIL', r.date]
+  ];
+  downloadCSV(rows, r.name.replace(/\s+/g,'_')+'_Python_Result.csv');
+  toast('✅ Result downloaded!');
+}
+
+function exportAllExcel() {
+  const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.results)||'[]');
+  if(!all.length) { toast('No results to export.'); return; }
+  const rows = [['#','Student Name','Mobile','Course','Attempted','Correct','Wrong','Marks','Percentage','Result','Date']];
+  all.forEach((r,i)=> rows.push([i+1,r.name,r.mobile,r.course,r.attempted,r.correct,r.wrong,r.marks,r.pct+'%',r.pass?'PASS':'FAIL',r.date]));
+  downloadCSV(rows, 'Aura_Python_All_Results.csv');
+  toast('✅ All results exported!');
+}
+
+function downloadCSV(rows, filename) {
+  const csv = rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href=url; a.download=filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ════════════════════════════════════════════
+// ADMIN
+// ════════════════════════════════════════════
+let adminLoggedIn = false;
+
+function adminLogin() {
+  const pw = document.getElementById('admin-pw').value;
+  if(pw===ADMIN_PASS) {
+    adminLoggedIn=true;
+    document.getElementById('admin-pw').value='';
+    document.getElementById('admin-pw-error').textContent='';
+    renderAdminTable();
+    showPage('admin');
+  } else {
+    document.getElementById('admin-pw-error').textContent='❌ Incorrect password!';
+  }
+}
+
+function adminLogout() { adminLoggedIn=false; showPage('welcome'); }
+
+function renderAdminTable() {
+  const all    = JSON.parse(localStorage.getItem(STORAGE_KEYS.results)||'[]');
+  const sName  = document.getElementById('search-name')?.value.toLowerCase()||'';
+  const sMob   = document.getElementById('search-mobile')?.value.toLowerCase()||'';
+  const filtered = all.filter(r=>
+    r.name.toLowerCase().includes(sName) && r.mobile.toLowerCase().includes(sMob));
+
+  const tbody = document.getElementById('admin-tbody');
+  const empty = document.getElementById('admin-empty');
+  if(!filtered.length){ tbody.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+
+  tbody.innerHTML = filtered.map((r,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${r.name}</strong></td>
+      <td>${r.mobile}</td>
+      <td>${r.course}</td>
+      <td style="color:var(--success)">${r.correct}</td>
+      <td style="color:var(--danger)">${r.wrong}</td>
+      <td><strong>${r.marks}</strong></td>
+      <td>${r.pct}%</td>
+      <td><span class="badge badge-${r.pass?'pass':'fail'}">${r.pass?'PASS':'FAIL'}</span></td>
+      <td style="font-size:11px;color:var(--text-muted)">${r.date}</td>
+      <td><button class="del-btn" onclick="deleteResult(${all.indexOf(r)})">🗑</button></td>
+    </tr>`).join('');
+}
+
+function deleteResult(idx) {
+  const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.results)||'[]');
+  all.splice(idx,1);
+  localStorage.setItem(STORAGE_KEYS.results, JSON.stringify(all));
+  renderAdminTable();
+  toast('Result deleted.');
+}
+
+function clearAllResults() {
+  if(!confirm('Delete ALL results permanently?')) return;
+  localStorage.removeItem(STORAGE_KEYS.results);
+  renderAdminTable();
+  toast('All results cleared.');
+}
+
+// ════════════════════════════════════════════
+// STATE PERSISTENCE
+// ════════════════════════════════════════════
+function saveState() {
+  localStorage.setItem(STORAGE_KEYS.student,  JSON.stringify(student));
+  localStorage.setItem(STORAGE_KEYS.answers,  JSON.stringify(answers));
+  localStorage.setItem(STORAGE_KEYS.marked,   JSON.stringify(marked));
+  localStorage.setItem(STORAGE_KEYS.time,     timeLeft);
+  localStorage.setItem(STORAGE_KEYS.page,     currentQ);
+}
+
+function clearState() {
+  [STORAGE_KEYS.student,STORAGE_KEYS.answers,STORAGE_KEYS.marked,STORAGE_KEYS.time,STORAGE_KEYS.page]
+    .forEach(k=>localStorage.removeItem(k));
+}
+
+// ════════════════════════════════════════════
+// UTILS
+// ════════════════════════════════════════════
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+function retakeExam() {
+  currentResult=null;
+  document.getElementById('reg-name').value='';
+  document.getElementById('reg-mobile').value='';
+  document.getElementById('reg-email').value='';
+  document.getElementById('reg-course').value='';
+  showPage('welcome');
+}
+
+// ════════════════════════════════════════════
+// GOOGLE APPS SCRIPT EXAMPLE (comment in JS)
+// ════════════════════════════════════════════
+/*
+  GOOGLE APPS SCRIPT — paste in script.google.com:
+
+  function doPost(e) {
+    var data = JSON.parse(e.postData.contents);
+    var sheet = SpreadsheetApp.openById('YOUR_SHEET_ID').getActiveSheet();
+    sheet.appendRow([data.name, data.mobile, data.course, data.marks, data.pct+'%', data.pass?'PASS':'FAIL', data.date]);
+    return ContentService.createTextOutput('OK');
+  }
+
+  Then in JS after submitExam():
+  fetch('YOUR_DEPLOYED_SCRIPT_URL', {method:'POST', body:JSON.stringify(result)});
+*/
+
+// On load — check for resume
+window.onload = () => {
+  const saved = localStorage.getItem(STORAGE_KEYS.answers);
+  if(saved){
+    const savedStudent = JSON.parse(localStorage.getItem(STORAGE_KEYS.student)||'null');
+    if(savedStudent){
+      toast(`Welcome back ${savedStudent.name}! Your exam was saved. Enter details to resume.`);
+    }
+  }
+};
+</script>
+</body>
+</html>
